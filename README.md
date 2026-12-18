@@ -8,6 +8,14 @@ A static web preview of the six self-drawn virtual-meter styles that ZeehoX cast
 to the dashboard. The canvas drawing logic mirrors the app's ArkTS `HudRenderer`
 one-to-one.
 
+## 安装 Install
+
+投屏应用「ZeehoX 投屏」（`com.arter.zeehoo.cast`）的安装说明见 [install.html](install.html)，包括：
+
+- 打开开发者模式与 USB 调试的步骤；
+- 查 UDID 发给开发者加入调试白名单（调试签名只能装在已登记的手机上）；
+- 用 `hdc` 安装，或把文档交给 WorkBuddy 等 AI 助手代为安装（页面里有可直接复制的提示词）。
+
 ## 样式 Styles
 
 | key | 中文 | English |
