@@ -10,10 +10,10 @@ one-to-one.
 
 ## 安装 Install
 
-投屏应用「ZeehoX 投屏」（`com.arter.zeehoo.cast`）的安装说明见 [install.html](install.html)，包括：
+投屏应用「ZeehoX 投屏」（`com.arter.zeehox.cast`）的安装说明见 [install.html](install.html)，包括：
 
 - 打开开发者模式与 USB 调试的步骤；
-- 查 UDID 发给开发者加入调试白名单（调试签名只能装在已登记的手机上）；
+- 查 UDID，私信开发者（抖音 ID 79107510411）加入调试白名单；只提供签名包，不提供未签名包；
 - 用 `hdc` 安装，或把文档交给 WorkBuddy 等 AI 助手代为安装（页面里有可直接复制的提示词）。
 
 ## 样式 Styles
