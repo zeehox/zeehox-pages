@@ -1,13 +1,13 @@
 # ZeehoX 投屏 · 安装说明与码表预览
 
-「ZeehoX 投屏」是 **HarmonyOS NEXT** 原生应用（ArkTS / ArkUI），把手机画面投到 ZEEHO 仪表（EasyConn），**不需要登录**。
+「ZeehoX 投屏」是 **HarmonyOS NEXT** 应用，把手机画面投到 ZEEHO 仪表，**不需要登录**。
 本仓库是它的静态网站，包括：
 
 - [安装说明](https://zeehox.github.io/zeehox-pages/install.html)：开发者模式教程、加入签名白名单、用 `hdc` 或 WorkBuddy 安装；
 - [码表主题预览](https://zeehox.github.io/zeehox-pages/)：在浏览器里查看 6 套自绘「虚拟码表」样式。
 
-ZeehoX Cast is a native HarmonyOS NEXT app that casts a self-drawn speedometer or the phone screen to ZEEHO
-dashboards (EasyConn) without signing in. This site hosts its install guide and a live preview of the meter styles.
+ZeehoX Cast is a HarmonyOS NEXT app that casts a speedometer or the phone screen to ZEEHO
+dashboards without signing in. This site hosts its install guide and a live preview of the meter styles.
 
 ## 功能 Features
 
@@ -43,11 +43,7 @@ dashboards (EasyConn) without signing in. This site hosts its install guide and 
 | rush | 极速光轨 | Light Rush |
 
 - 码表由应用本机绘制（样式参考 [zeewho-labs/themes](https://github.com/zeewho-labs/themes)），**与仪表自带的官方主题无关**。
-- 预览页的绘制逻辑与应用内 ArkTS 版 `HudRenderer` 一致；速度 / 电量 / 续航 / 时间为示例值，
+- 预览页与应用里的码表画面一致；速度 / 电量 / 续航 / 时间为示例值，
   应用没有的数据（功率、胎压等）不显示，无数据时显示 `--`。
-
-## 本地预览 Local preview
-
-纯静态站点，无需构建：`python3 -m http.server` 后打开 `http://localhost:8000/`。仓库根目录即 GitHub Pages 站点根。
 
 开发者 arter · 抖音 ID 79107510411 · arterforyou1206@gmail.com
