@@ -93,13 +93,13 @@ hdc shell bm get --udid   # 输出的那一长串就是 UDID</code></pre>
     <strong>需要签名请联系开发者：</strong>抖音 ID <code>79107510411</code>（私信），或邮件 arterforyou1206@gmail.com。<br />
     发送内容：UDID、手机型号，注明「ZeehoX 投屏」。UDID 属于设备标识，请私信发送，不要发在评论区或公开贴出。
   </div>
-  <p>开发者把你的 UDID 加入白名单后，会重新签名并在发布页更新安装包。同一个签名包对所有已登记的手机都有效，
+  <p>开发者把你的 UDID 加入白名单后，会重新签名并在下载页更新安装包。同一个签名包对所有已登记的手机都有效，
   收到加好的通知后去下一步下载即可。在加入白名单之前下载的包，装到你的手机上会失败。</p>
 
   <h2 id="install">③ 用电脑安装</h2>
   <h3>1. 下载签名安装包</h3>
-  <p>到发布页 <a href="https://github.com/zeehox/zeehox-release/releases/latest">zeehox/zeehox-release · 最新版本</a>
-  下载「ZeehoX 投屏」的 <code>.hap</code> 文件。请以加入白名单之后发布的版本为准。</p>
+  <p>到下载页 <a href="https://zeehox.github.io/zeehox-release/">ZeehoX 投屏 · 下载</a> 下载最新的 <code>.hap</code> 文件
+  （例如 <code>zeehox-cast-0.22.1.hap</code>）。请以加入白名单之后更新的版本为准；页面上附有 SHA-256，可用来核对文件是否完整。</p>
   <h3>2. 准备 hdc</h3>
   <ul>
     <li>到华为开发者官网下载「<strong>Command Line Tools for HarmonyOS</strong>」（或安装 DevEco Studio，自带同一套工具），需登录华为账号。</li>
@@ -109,7 +109,7 @@ hdc shell bm get --udid   # 输出的那一长串就是 UDID</code></pre>
   <h3>3. 安装并打开</h3>
   <p>手机保持<strong>解锁</strong>并已连接电脑，然后执行（把路径换成你收到的安装包）：</p>
   <pre><code>hdc list targets
-hdc install -r ZeehoX-cast.hap
+hdc install -r zeehox-cast-0.22.1.hap
 hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
   <p>看到 <code>install bundle successfully</code> 即安装成功，桌面会出现「ZeehoX 投屏」。以后更新同样执行 <code>hdc install -r</code>，数据会保留。</p>
   <p>卸载：<code>hdc uninstall com.arter.zeehox.cast</code>，或直接在桌面长按图标卸载。</p>
@@ -145,7 +145,7 @@ hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
     <tr><td>安装成功但无法启动，提示屏幕已锁定（<code>10106102</code>）</td>
       <td>开发者模式下系统不会自动解锁。手动解锁手机后再运行启动命令，或直接点桌面图标。</td></tr>
     <tr><td>过一段时间应用打不开了</td>
-      <td>调试签名有有效期，过期后需要开发者重签。到发布页下载最新签名包，用 <code>hdc install -r</code> 覆盖安装。</td></tr>
+      <td>调试签名有有效期，过期后需要开发者重签。到下载页下载最新签名包，用 <code>hdc install -r</code> 覆盖安装。</td></tr>
     <tr><td>仪表上搜不到或连不上</td>
       <td>先在仪表上打开投屏页，再在应用里点「搜索附近仪表」，按名称连接后在仪表上确认。
         应用无法判断车型是否支持投屏，不支持的车型会在连接时失败。</td></tr>

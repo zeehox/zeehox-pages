@@ -26,7 +26,7 @@ dashboards without signing in. This site hosts its install guide and a live prev
 
 1. 手机打开开发者模式和 USB 调试，用 `hdc shell bm get --udid` 查出 UDID；
 2. 私信开发者（抖音 ID `79107510411`，或邮件）加入白名单。UDID 属于设备标识，请不要公开贴出；
-3. 到 [zeehox-release](https://github.com/zeehox/zeehox-release/releases/latest) 下载最新签名包，`hdc install -r` 安装。
+3. 到 [下载页](https://zeehox.github.io/zeehox-release/) 下载最新签名包，`hdc install -r` 安装。
 
 只提供已签名的安装包，不提供未签名包。完整图文步骤、常见问题，以及可直接复制给 WorkBuddy 等 AI 助手的提示词，
 见 [install.html](install.html)。
