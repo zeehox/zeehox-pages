@@ -1,6 +1,7 @@
 # ZeehoX HUD theme preview
 
-静态网页预览 ZeehoX（HarmonyOS）投屏「虚拟码表」的 6 套自绘码表样式。
+ZeehoX 是专为 **HarmonyOS NEXT** 原生打造的 ZEEHO 第三方面板（ArkTS / ArkUI 开发，深度适配鸿蒙系统）。
+本仓库是它的静态网页预览，展示投屏「虚拟码表」的 6 套自绘码表样式。
 绘制逻辑与 App 内 ArkTS 版 `HudRenderer` 保持 1:1，便于在浏览器里直观对照每套主题。
 
 A static web preview of the six self-drawn virtual-meter styles that ZeehoX casts
