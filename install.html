@@ -69,7 +69,7 @@
 
   <div class="card">
     先选一种安装方式。三种方式不要混用，每一种只按当前标签里的步骤做。
-    <div class="who">下载页：<a href="https://zeehox.github.io/zeehox-release/">ZeehoX 投屏 · 下载</a></div>
+    <div class="who">下载页：<a href="https://zeehox.github.io/zeehox-release/">ZeehoX 投屏 · 下载</a> · 装好后怎么连仪表：<a href="./help.html">连接方式与排查</a></div>
   </div>
 
   <div class="tabs" id="method-tabs" role="tablist">
@@ -85,7 +85,7 @@
       <strong>只能装在已登记 UDID 的手机上。</strong>
       开发者把你的设备加入白名单并重新发布已签名包之前，下载到的已签名包装不上。
     </div>
-    <p>下载文件：<a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0.hap"><code>zeehox-cast-1.0.0.hap</code></a>。包名仍是 <code>com.arter.zeehox.cast</code>。</p>
+    <p>下载文件：<a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.1.hap"><code>zeehox-cast-1.0.1.hap</code></a>。包名仍是 <code>com.arter.zeehox.cast</code>。</p>
     <h3>1. 打开开发者模式和 USB 调试</h3>
     <ol>
       <li>打开手机「设置」，进入「关于本机」。</li>
@@ -105,7 +105,7 @@ hdc shell bm get --udid</code></pre>
     <p>等开发者通知已重新发布后，再下载新的已签名包。</p>
     <h3>4. 安装</h3>
     <p>手机保持解锁并已连接电脑：</p>
-    <pre><code>hdc install -r zeehox-cast-1.0.0.hap
+    <pre><code>hdc install -r zeehox-cast-1.0.1.hap
 hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
     <p>看到 <code>install bundle successfully</code> 即成功。卸载：<code>hdc uninstall com.arter.zeehox.cast</code>。</p>
     <h3>交给 WorkBuddy</h3>
@@ -116,7 +116,7 @@ hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
 1. 检查电脑上有没有 hdc；没有的话告诉我去哪里下载 Command Line Tools for HarmonyOS，并帮我配置好。
 2. 运行 hdc list targets 确认手机已连接。
 3. 如果我还没有开发者重新发布后的已签名包：运行 hdc shell bm get --udid，只把 UDID 显示给我。
-4. 如果我已经有已签名包（路径：<把 zeehox-cast-1.0.0.hap 的路径填在这里>）：提醒我先解锁手机，然后运行 hdc install -r 安装，成功后运行 hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast。
+4. 如果我已经有已签名包（路径：<把 zeehox-cast-1.0.1.hap 的路径填在这里>）：提醒我先解锁手机，然后运行 hdc install -r 安装，成功后运行 hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast。
 不要安装未签名包。每一步执行前先告诉我要运行的命令。</code></pre>
     </div>
   </section>
@@ -128,7 +128,7 @@ hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
       <strong>自己的华为账号通常签不了这个包。</strong>
       未签名包的包名是 <code>com.arter.zeehox.cast</code>。Profile 的包名必须和它一致。其他人自己的账号一般申请不到这个包名的 Profile。
     </div>
-    <p>下载文件：<a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0-unsigned.hap"><code>zeehox-cast-1.0.0-unsigned.hap</code></a>。这个文件不能直接安装。</p>
+    <p>下载文件：<a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.1-unsigned.hap"><code>zeehox-cast-1.0.1-unsigned.hap</code></a>。这个文件不能直接安装。</p>
     <h3>1. 准备签名材料</h3>
     <ul>
       <li>调试证书链 <code>.cer</code>、私钥库 <code>.p12</code> 和密钥别名；</li>
@@ -145,10 +145,10 @@ export CERT=./my.cer
 export PROFILE=./my.p7b
 export KEYSTORE_PWD='你的密钥库密码'
 export KEY_PWD='你的密钥密码'
-./sign-self.sh zeehox-cast-1.0.0-unsigned.hap zeehox-cast-1.0.0-selfsigned.hap</code></pre>
+./sign-self.sh zeehox-cast-1.0.1-unsigned.hap zeehox-cast-1.0.1-selfsigned.hap</code></pre>
     <p class="sub"><code>.cer</code> 需要是证书链。若工具提示 Profile 证书必须是证书链，改用下载调试证书时得到的完整链文件。</p>
     <h3>3. 安装签好的包</h3>
-    <pre><code>hdc install -r zeehox-cast-1.0.0-selfsigned.hap
+    <pre><code>hdc install -r zeehox-cast-1.0.1-selfsigned.hap
 hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
     <p>以后只给自己的手机加 UDID 时，更新自己的 Profile 并重新签名即可。</p>
     <h3>交给 WorkBuddy</h3>
@@ -157,7 +157,7 @@ hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
       <pre><code id="prompt-team">请阅读这份安装文档：https://zeehox.github.io/zeehox-pages/install.html
 我选择的安装方式是「团队成员自行签名」。
 1. 检查电脑上有没有 hdc 和 hap-sign-tool.jar。
-2. 不要直接安装 zeehox-cast-1.0.0-unsigned.hap。
+2. 不要直接安装 zeehox-cast-1.0.1-unsigned.hap。
 3. 确认我已有包名为 com.arter.zeehox.cast、并且包含本机 UDID 的调试 Profile。没有就说明原因并停下。
 4. 按文档签名。密钥库密码只使用我本机的环境变量，不要让我把密码发给你。
 5. 签名成功后，提醒我先解锁手机，再安装签好的包，并运行 hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast。
@@ -213,7 +213,7 @@ hdc shell aa start -a EntryAbility -b 你的包名</code></pre>
     <tr><td>过一段时间应用打不开了</td>
       <td>调试签名有有效期。已签名包重新下载开发者发布的新包；自行签名的包用新的 Profile 重新签名后再覆盖安装。</td></tr>
     <tr><td>仪表上搜不到或连不上</td>
-      <td>先在仪表上打开投屏页，再在应用里点「搜索附近仪表」，按名称连接后在仪表上确认。应用无法判断车型是否支持投屏，不支持的车型会在连接时失败。</td></tr>
+      <td>先在仪表上打开投屏页，优先用「扫仪表二维码」。搜不到时按 <a href="./help.html#not-found">连接方式与排查</a> 逐项检查，并在应用「连接日志」里点「导出日志」，把 zip 发给开发者。应用无法判断车型是否支持投屏，不支持的车型会在连接时失败。</td></tr>
     <tr><td>灭屏后整屏镜像没画面</td>
       <td>鸿蒙灭屏后无法录屏，这是系统限制。需要灭屏投屏时请用「虚拟码表」模式。</td></tr>
   </table>

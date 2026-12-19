@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ZeehoX 投屏 · 连接方式与排查</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #141821;
+    --line: #262d3b;
+    --text: #e8edf6;
+    --muted: #8a93a6;
+    --accent: #2b74ff;
+    --warn: #ffb547;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1200px 600px at 50% -10%, #16233f 0%, var(--bg) 60%) fixed;
+    color: var(--text);
+    font: 15px/1.7 -apple-system, "PingFang SC", "Microsoft YaHei", Segoe UI, Roboto, sans-serif;
+    padding: 28px 16px 72px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  a { color: var(--accent); text-decoration: none; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  h2 { font-size: 18px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 18px 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 4px; }
+  .card {
+    margin: 14px 0; padding: 14px 16px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  }
+  .warn { border-color: #5a4520; }
+  .warn strong { color: var(--warn); }
+  ol, ul { padding-left: 22px; margin: 6px 0; }
+  li { margin: 4px 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px;
+    background: #0e1119; border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; }
+  .muted { color: var(--muted); }
+  footer { margin-top: 40px; color: var(--muted); font-size: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="./">← 码表主题预览</a> · <a href="./install.html">安装说明</a> · <a href="https://zeehox.github.io/zeehox-release/">下载</a></p>
+  <h1>连接方式与排查</h1>
+  <p class="sub">「ZeehoX 投屏」通过 Wi-Fi 把手机画面或虚拟码表投到 ZEEHO 仪表。本页说明有哪几种连接方式、搜不到仪表时怎么排查、以及怎样导出日志发给开发者。</p>
+  <p class="sub">还没装好应用？先看 <a href="./install.html">安装 ZeehoX 投屏</a>。</p>
+
+  <div class="card">
+    <strong>开始前：</strong>先在仪表上打开投屏（手机互联）页面，并停在这一页。仪表只有停在这一页时才会被手机发现、才会回应连接。
+  </div>
+
+  <h2 id="methods">连接方式</h2>
+  <p>应用里「配对仪表」卡片提供下面几种方式。它们只是选「连哪台仪表」的方法不同，选好以后都点「开始投屏」。</p>
+  <table>
+    <tr><th>方式</th><th>怎么用</th><th>说明</th></tr>
+    <tr><td><strong>1. 扫仪表二维码</strong>（推荐）</td>
+      <td>点「扫仪表二维码」，扫仪表投屏页上的二维码；也可以从相册选二维码截图。</td>
+      <td>二维码里有仪表的 Wi-Fi 名称、一次性口令和设备地址，手机直接加入仪表的 Wi-Fi 直连，最稳。约 14 秒没连上会自动改成「在仪表上确认」的方式再试一次。口令只保存在内存里。</td></tr>
+    <tr><td><strong>2. 搜索附近仪表</strong></td>
+      <td>点「搜索附近仪表」，等约 15 秒，列表里出现 <code>ZEEHO-xxxxxx</code> 后点「使用」。</td>
+      <td>不需要二维码，但只知道仪表名称，连接时仪表上可能弹出确认，需要在仪表上点同意。</td></tr>
+    <tr><td><strong>3. 粘贴配对串或名称</strong></td>
+      <td>把二维码识别出来的文字，或仪表名称 <code>ZEEHO-xxxxxx</code>，粘贴到输入框，点「使用」。</td>
+      <td>粘贴完整配对串等同于扫码；只粘贴名称等同于搜索后选中。</td></tr>
+    <tr><td><strong>4. 配对记录</strong></td>
+      <td>连接成功过的仪表会出现在「配对记录」里，点「使用」。</td>
+      <td>记录只保存仪表名称，不保存口令和地址，所以用记录重连走的是按名称搜索；连不上时请重新扫码。</td></tr>
+    <tr><td><strong>5. 已连上仪表的 Wi-Fi</strong></td>
+      <td>如果手机已经在系统 WLAN 里连上了仪表的 Wi-Fi（名称和二维码里的一致），直接点「开始投屏」。</td>
+      <td>应用会直接使用这条 Wi-Fi，不再另建直连。</td></tr>
+  </table>
+  <p class="muted">打开「打开软件时自动投屏」后，每次打开应用都会用最近一条配对记录自动投「虚拟码表」。整屏镜像不会自动开始，因为每次都要系统授权录屏。</p>
+
+  <h3>连接过程</h3>
+  <p>「连接状态」卡片会依次点亮：监听端口 → 连接仪表 Wi-Fi / P2P → 车机探测 → 仪表回连 → 握手 → 推流。卡在哪一步，就按下面对应的排查。</p>
+
+  <h2 id="not-found">搜不到仪表怎么办</h2>
+  <p>点「搜索附近仪表」后没有结果时，应用会根据实际看到的情况给出提示：</p>
+  <table>
+    <tr><th>应用提示</th><th>含义与处理</th></tr>
+    <tr><td>没有搜到任何附近的 Wi-Fi P2P 设备</td>
+      <td>手机这边的直连搜索什么都没看到。确认仪表停在投屏页；仪表没有被别的手机（官方 App 或其他投屏软件）连着；手机 WLAN 已打开（不需要连接任何 Wi-Fi）；关掉手机个人热点后重试。</td></tr>
+    <tr><td>位置信息开关或定位权限未开</td>
+      <td>部分系统搜索附近设备需要位置信息。打开下拉栏的「位置信息」，并在 设置 &gt; 应用 &gt; ZeehoX 投屏 &gt; 权限 中允许位置信息，然后重试。应用只用它来搜索设备和（可选的）GPS 速度，不保存位置。</td></tr>
+    <tr><td>搜到 N 个附近设备，但没有仪表</td>
+      <td>搜索本身正常，但仪表没有出现。靠近仪表（1～2 米内）、确认仪表停在投屏页，多搜一两次；仍不行请改用扫码。</td></tr>
+    <tr><td>搜到疑似仪表、但名称格式不认识</td>
+      <td>你的仪表名称和已知格式不同。请改用扫码连接，并导出日志发给开发者，以便适配。</td></tr>
+    <tr><td>Wi-Fi 未开启 / 本机不支持 Wi-Fi P2P</td>
+      <td>打开 WLAN 后重试。提示不支持 Wi-Fi P2P 时，请导出日志并附上手机型号发给开发者。</td></tr>
+  </table>
+
+  <h3>通用检查</h3>
+  <ol>
+    <li>仪表停在投屏页，没有退回主界面或熄火。</li>
+    <li>先断开仪表与其他手机的连接，并关闭手机上其他投屏、互联类应用（它们可能占用端口 10920～10922）。</li>
+    <li>手机 WLAN 打开，个人热点关闭，靠近仪表。</li>
+    <li>打开位置信息开关，并给本应用位置权限。</li>
+    <li>搜索不到就直接用<strong>扫仪表二维码</strong>，它不依赖搜索。</li>
+    <li>仍然不行：导出日志发给开发者。</li>
+  </ol>
+
+  <h2 id="other">连接时的其他问题</h2>
+  <table>
+    <tr><th>现象</th><th>处理</th></tr>
+    <tr><td>车机没有响应（检查仪表是否停在投屏页）</td>
+      <td>网络已经连上，但仪表没有回应握手。回到仪表投屏页后点「重新连接」。</td></tr>
+    <tr><td>Wi-Fi P2P 组网超时（30 秒）</td>
+      <td>仪表没有接受直连。看仪表上有没有确认弹窗；改用扫码；关掉手机热点和其他直连。</td></tr>
+    <tr><td>端口 10920～10922 无法监听</td>
+      <td>手机上另一个投屏应用占着端口。把它彻底关掉后重试。</td></tr>
+    <tr><td>灭屏后整屏镜像没画面</td>
+      <td>鸿蒙灭屏后无法录屏，这是系统限制。需要灭屏投屏时请用「虚拟码表」模式。</td></tr>
+  </table>
+
+  <h2 id="log">导出日志发给开发者</h2>
+  <ol>
+    <li>先重现一次问题（例如搜索一次附近仪表，或连接一次）。不要退出应用，日志只保存在本次运行中。</li>
+    <li>在「连接日志」卡片点「导出日志」；搜索失败时提示下方也有这个按钮。</li>
+    <li>在系统文件选择界面选择保存位置，保存为 <code>zeehox-cast-log-日期-时间.zip</code>。</li>
+    <li>把 zip 和问题描述（车型、手机型号、卡在哪一步）发给开发者：抖音 ID <code>79107510411</code>，或邮件 arterforyou1206@gmail.com。</li>
+  </ol>
+  <div class="card">
+    zip 里有四个文本文件：<code>summary.txt</code>（应用版本、手机型号、系统版本、WLAN/位置开关和权限状态、当前连接状态）、<code>discover.txt</code>（最近一次搜索结果）、<code>session.txt</code>（连接阶段与错误码）、<code>trace.txt</code>（详细诊断）。
+    <br />不包含 Wi-Fi 口令、设备地址、位置、画面或账号信息；仪表和附近设备的名称只保留前几位。应用不会自动上传日志，由你自己决定发给谁。
+  </div>
+
+  <footer>
+    <span>ZeehoX · HarmonyOS · <a href="https://zeehox.github.io/zeehox-release/privacy.html">隐私政策</a> · 开发者 arter · 抖音 ID 79107510411 · arterforyou1206@gmail.com</span><br />
+    <span>本应用为第三方工具，与 ZEEHO 官方无关；投屏功能目前只在开发者自己的车辆上测试过。</span>
+  </footer>
+</div>
+</body>
+</html>

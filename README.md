@@ -4,12 +4,13 @@
 
 > **两个安装包分开下载。已签名包要先登记设备；未签名包不能直接安装。**
 >
-> - 已签名包：[`zeehox-cast-1.0.0.hap`](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0.hap)。调试签名，只能装在已登记 UDID 的手机上。把 UDID 私信发给开发者（抖音 ID `79107510411`，或邮件）后，等开发者重新发布已签名包再下载。
-> - 未签名包：[`zeehox-cast-1.0.0-unsigned.hap`](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0-unsigned.hap)。不能直接安装。自行签名需要包名为 `com.arter.zeehox.cast`、且包含本机 UDID 的调试 Profile。这个包名已登记在本开发者的应用下，其他人自己的华为账号通常申请不到同一包名的 Profile。
+> - 已签名包：[`zeehox-cast-1.0.1.hap`](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.1.hap)。调试签名，只能装在已登记 UDID 的手机上。把 UDID 私信发给开发者（抖音 ID `79107510411`，或邮件）后，等开发者重新发布已签名包再下载。
+> - 未签名包：[`zeehox-cast-1.0.1-unsigned.hap`](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.1-unsigned.hap)。不能直接安装。自行签名需要包名为 `com.arter.zeehox.cast`、且包含本机 UDID 的调试 Profile。这个包名已登记在本开发者的应用下，其他人自己的华为账号通常申请不到同一包名的 Profile。
 
 本仓库是它的静态网站，包括：
 
 - [安装说明](https://zeehox.github.io/zeehox-pages/install.html)：按标签分开三种安装方式，并附开发者模式、`hdc` 与 WorkBuddy 步骤；
+- [连接方式与排查](https://zeehox.github.io/zeehox-pages/help.html)：五种连接仪表的方式、搜不到仪表的排查步骤，以及怎样导出日志 zip 发给开发者；
 - [码表主题预览](https://zeehox.github.io/zeehox-pages/)：在浏览器里查看 6 套自绘「虚拟码表」样式。
 
 ZeehoX Cast is a HarmonyOS NEXT app that casts a speedometer or the phone screen to ZEEHO
@@ -30,8 +31,8 @@ dashboards without signing in. This site hosts its install guide and a live prev
 
 应用没有上架应用市场。安装说明按方式分成三个标签，见 [install.html](https://zeehox.github.io/zeehox-pages/install.html)：
 
-1. [开发者已签名包](https://zeehox.github.io/zeehox-pages/install.html#signed)：下载 [zeehox-cast-1.0.0.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0.hap)。先把 UDID 发给开发者，等重新发布后再安装。
-2. [团队成员自行签名](https://zeehox.github.io/zeehox-pages/install.html#team)：下载 [zeehox-cast-1.0.0-unsigned.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0-unsigned.hap)。只有能为包名 `com.arter.zeehox.cast` 申请调试 Profile 的团队成员才能签。
+1. [开发者已签名包](https://zeehox.github.io/zeehox-pages/install.html#signed)：下载 [zeehox-cast-1.0.1.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.1.hap)。先把 UDID 发给开发者，等重新发布后再安装。
+2. [团队成员自行签名](https://zeehox.github.io/zeehox-pages/install.html#team)：下载 [zeehox-cast-1.0.1-unsigned.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.1-unsigned.hap)。只有能为包名 `com.arter.zeehox.cast` 申请调试 Profile 的团队成员才能签。
 3. [自己的包名](https://zeehox.github.io/zeehox-pages/install.html#own)：不能签现在发布的包，需要源码改成自己的包名后重新构建。源码仓库目前未公开。
 
 UDID 属于设备标识，请不要公开贴出。
