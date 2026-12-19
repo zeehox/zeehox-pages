@@ -59,20 +59,19 @@
   <p class="sub">包名 <code>com.arter.zeehox.cast</code>，适用于 HarmonyOS NEXT 手机，可与其他 ZeehoX 应用同时安装。</p>
 
   <div class="card warn">
-    <strong style="font-size:16px">重要：鸿蒙调试安装必须先登记设备，开发者重新发包后才能安装</strong><br />
-    本应用没有上架应用市场，安装包是华为开发者调试签名，只能装在签名时<strong>已登记 UDID 的手机</strong>上。安装顺序：
-    <ol style="margin:8px 0 6px;padding-left:22px">
-      <li>手机打开开发者模式和 USB 调试，查出本机 UDID（<code>hdc shell bm get --udid</code>）；</li>
-      <li>把 UDID 私信发给开发者（抖音 ID <code>79107510411</code>，或邮件 arterforyou1206@gmail.com）；</li>
-      <li>开发者把你的 UDID 加入白名单，<strong>重新签名并重新发包</strong>；</li>
-      <li>等开发者通知后，下载<strong>重新发布后的新包</strong>再安装。</li>
-    </ol>
-    在第 3 步完成之前下载的安装包，<strong>无论版本号是否相同都装不上</strong>（会提示签名或设备校验失败），这是鸿蒙调试签名的限制，不是安装方法的问题。<br />
-    本应用只提供已签名的安装包，不提供未签名包。
+    <strong style="font-size:16px">两个安装包分开下载</strong><br />
+    本应用没有上架应用市场。下载页提供两个文件：
+    <ul style="margin:8px 0 6px;padding-left:22px">
+      <li><strong>已签名包</strong> <a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0.hap">zeehox-cast-1.0.0.hap</a>：开发者调试签名，只能装在签名时已登记 UDID 的手机上。</li>
+      <li><strong>未签名包</strong> <a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0-unsigned.hap">zeehox-cast-1.0.0-unsigned.hap</a>：不能直接安装，给能自行签名的人。</li>
+    </ul>
+    走已签名包时：查出本机 UDID，私信发给开发者（抖音 ID <code>79107510411</code>，或邮件 arterforyou1206@gmail.com），等开发者加入白名单并<strong>重新发布已签名包</strong>后再下载安装。加入白名单之前下载的已签名包装不上。<br />
+    走未签名包时：见下方「自行签名」。
   </div>
 
   <div class="card">
-    整体流程：<strong>① 打开开发者模式和 USB 调试 → ② 查 UDID 联系开发者加入白名单 → ③ 下载签名安装包，用电脑安装</strong>。
+    已签名包流程：<strong>① 打开开发者模式和 USB 调试 → ② 查 UDID 联系开发者加入白名单 → ③ 下载已签名包，用电脑安装</strong>。
+    自行签名流程见 <a href="#selfsign">自行签名</a>。
     第 ③ 步要在电脑上敲命令，不熟悉的话推荐交给 <a href="#workbuddy">WorkBuddy</a> 读这份文档替你做。
   </div>
 
@@ -105,9 +104,9 @@ hdc shell bm get --udid   # 输出的那一长串就是 UDID</code></pre>
   收到加好的通知后去下一步下载即可。在加入白名单之前下载的包，装到你的手机上会失败。</p>
 
   <h2 id="install">③ 用电脑安装</h2>
-  <h3>1. 下载签名安装包</h3>
-  <p>到下载页 <a href="https://zeehox.github.io/zeehox-release/">ZeehoX 投屏 · 下载</a> 下载最新的 <code>.hap</code> 文件
-  （例如 <code>zeehox-cast-1.0.0.hap</code>）。请以加入白名单之后更新的版本为准；页面上附有 SHA-256，可用来核对文件是否完整。</p>
+  <h3>1. 下载已签名包</h3>
+  <p>到下载页 <a href="https://zeehox.github.io/zeehox-release/">ZeehoX 投屏 · 下载</a> 下载<strong>已签名包</strong>
+  <a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0.hap"><code>zeehox-cast-1.0.0.hap</code></a>。请以加入白名单之后更新的版本为准；页面上附有 SHA-256，可用来核对文件是否完整。未签名包是另一个文件，不要拿来直接安装。</p>
   <h3>2. 准备 hdc</h3>
   <ul>
     <li>到华为开发者官网下载「<strong>Command Line Tools for HarmonyOS</strong>」（或安装 DevEco Studio，自带同一套工具），需登录华为账号。</li>
@@ -122,6 +121,34 @@ hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
   <p>看到 <code>install bundle successfully</code> 即安装成功，桌面会出现「ZeehoX 投屏」。以后更新同样执行 <code>hdc install -r</code>，数据会保留。</p>
   <p>卸载：<code>hdc uninstall com.arter.zeehox.cast</code>，或直接在桌面长按图标卸载。</p>
 
+
+  <h2 id="selfsign">自行签名未签名包</h2>
+  <p>下载 <a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0-unsigned.hap"><code>zeehox-cast-1.0.0-unsigned.hap</code></a>。
+  这个文件不能直接 <code>hdc install</code>。</p>
+  <p>自行签名需要同时具备：</p>
+  <ul>
+    <li>调试证书链 <code>.cer</code>、私钥库 <code>.p12</code> 和密钥别名；</li>
+    <li>调试 Profile <code>.p7b</code>，包名必须是 <code>com.arter.zeehox.cast</code>，设备列表必须包含这台手机的 UDID；</li>
+    <li>Command Line Tools 里的 <code>hap-sign-tool.jar</code>，通常在 <code>toolchains/lib/</code>。</li>
+  </ul>
+  <div class="card warn">
+    <strong>包名限制：</strong><code>com.arter.zeehox.cast</code> 已登记在本开发者的应用下。其他人自己的华为账号通常申请不到同一包名的调试 Profile。
+    可以加入本应用所在的 AppGallery Connect 团队后，用自己的调试证书申请包含本机 UDID 的 Profile，再签名这份未签名包。
+    也可以从源码 <a href="https://github.com/zeehox/zeehox/tree/harmony-cast-only">harmony-cast-only</a> 改成你自己的包名后重新构建，再用你自己账号下的应用签名。
+    只改未签名包里的配置文件不够，编译后的字节码里也写着包名。
+  </div>
+  <p>仓库提供 <a href="https://github.com/zeehox/zeehox-release/blob/main/sign-self.sh">sign-self.sh</a>。密码放在环境变量里，不要写进文件或发到公开地方：</p>
+  <pre><code>export HAP_SIGN_TOOL="$HOME/command-line-tools/sdk/default/openharmony/toolchains/lib/hap-sign-tool.jar"
+export KEYSTORE=./my.p12
+export ALIAS=debugKey
+export CERT=./my.cer
+export PROFILE=./my.p7b
+export KEYSTORE_PWD='你的密钥库密码'
+export KEY_PWD='你的密钥密码'
+./sign-self.sh zeehox-cast-1.0.0-unsigned.hap zeehox-cast-1.0.0-selfsigned.hap
+hdc install -r zeehox-cast-1.0.0-selfsigned.hap</code></pre>
+  <p class="sub"><code>.cer</code> 需要是证书链。若工具提示 Profile 证书必须是证书链，改用下载调试证书时得到的完整链文件。签名成功后只安装签好的包。以后只给自己的手机加 UDID 时，更新自己的 Profile 并重新签名即可，不必等开发者重新发布已签名包。</p>
+
   <h2 id="workbuddy">用 WorkBuddy 安装（推荐）</h2>
   <p>WorkBuddy 这类能在电脑上执行命令的 AI 助手，可以读这份文档替你完成第 ② 步查 UDID 和第 ③ 步安装。你只需要自己在手机上完成第 ① 步，并在手机弹窗时点「允许」。</p>
   <ol>
@@ -135,12 +162,13 @@ hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
 按文档帮我在这台电脑上把「ZeehoX 投屏」装到通过 USB 连接的鸿蒙手机上：
 1. 检查电脑上有没有 hdc；没有的话告诉我去哪里下载 Command Line Tools for HarmonyOS，下载解压后帮我找到 hdc 并配置好。
 2. 运行 hdc list targets 确认手机已连接；连不上时按文档「常见问题」排查，需要我在手机上操作时提醒我。
-3. 如果我还没有安装包：运行 hdc shell bm get --udid 查出 UDID，只显示给我，不要上传或发到别处。
-4. 如果我已经有安装包（路径：<把 .hap 文件路径填在这里>）：提醒我先解锁手机，然后运行 hdc install -r 安装，
+3. 如果我走已签名包、还没有安装包：运行 hdc shell bm get --udid 查出 UDID，只显示给我，不要上传或发到别处。
+4. 如果我走未签名包：不要直接安装 zeehox-cast-1.0.0-unsigned.hap。按文档「自行签名」检查我是否已有匹配包名和本机 UDID 的调试 Profile；没有就说明原因并停下。有的话再按文档签名，然后安装签好的包。
+5. 如果我已经有可安装的包（路径：<把已签名或自己签好的 .hap 路径填在这里>）：提醒我先解锁手机，然后运行 hdc install -r 安装，
    成功后运行 hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast 打开应用。
 每一步执行前先告诉我要运行的命令；出错时把完整报错给我看，并对照文档「常见问题」给出建议。</code></pre>
   </div>
-  <p class="sub">AI 助手执行命令前会征求你的同意，请看清命令再允许。它只需要访问 hdc 和安装包，不需要你的华为账号密码。</p>
+  <p class="sub">AI 助手执行命令前会征求你的同意，请看清命令再允许。它只需要访问 hdc 和安装包。自行签名时，密钥库密码只留在你这台电脑的环境变量里，不要发给助手或贴到公开地方。</p>
 
   <h2 id="faq">常见问题</h2>
   <table>
@@ -149,11 +177,11 @@ hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
       <td>确认 USB 调试已打开、连接方式选「传输文件」、手机上点了「允许」；换一根能传数据的线或换个 USB 口；
         在开发者选项里「撤销 USB 调试授权」后重新插线授权。</td></tr>
     <tr><td>安装时报签名、证书或设备校验失败</td>
-      <td>这台手机的 UDID 还没加入白名单，或者下载的是加入白名单之前的旧包。确认开发者已加入后，下载最新的签名包重装。</td></tr>
+      <td>若下载的是已签名包：这台手机的 UDID 还没加入白名单，或者下载的是加入白名单之前的旧包。确认开发者已加入后，下载最新的已签名包重装。若下载的是未签名包：先按「自行签名」签好再装。</td></tr>
     <tr><td>安装成功但无法启动，提示屏幕已锁定（<code>10106102</code>）</td>
       <td>开发者模式下系统不会自动解锁。手动解锁手机后再运行启动命令，或直接点桌面图标。</td></tr>
     <tr><td>过一段时间应用打不开了</td>
-      <td>调试签名有有效期，过期后需要开发者重签。到下载页下载最新签名包，用 <code>hdc install -r</code> 覆盖安装。</td></tr>
+      <td>调试签名有有效期，过期后需要重签。已签名包到下载页下载最新文件；自行签名的包用新的 Profile 重新签名。然后用 <code>hdc install -r</code> 覆盖安装。</td></tr>
     <tr><td>仪表上搜不到或连不上</td>
       <td>先在仪表上打开投屏页，再在应用里点「搜索附近仪表」，按名称连接后在仪表上确认。
         应用无法判断车型是否支持投屏，不支持的车型会在连接时失败。</td></tr>

@@ -2,19 +2,14 @@
 
 「ZeehoX 投屏」是 **HarmonyOS NEXT** 应用，把手机画面投到 ZEEHO 仪表，**不需要登录**。
 
-> **重要：鸿蒙调试安装必须先登记设备，开发者重新发包后才能安装。**
-> 安装包是华为开发者调试签名，只能装在签名时已登记 UDID 的手机上：
+> **两个安装包分开下载。已签名包要先登记设备；未签名包不能直接安装。**
 >
-> 1. 手机打开开发者模式和 USB 调试，用 `hdc shell bm get --udid` 查出 UDID；
-> 2. 把 UDID 私信发给开发者（抖音 ID `79107510411`，或邮件）；
-> 3. 开发者把你的 UDID 加入白名单，**重新签名并重新发包**；
-> 4. 下载**重新发布后的新包**再安装。
->
-> 第 3 步完成之前下载的包，无论版本号是否相同都装不上（提示签名或设备校验失败）。
+> - 已签名包：[`zeehox-cast-1.0.0.hap`](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0.hap)。调试签名，只能装在已登记 UDID 的手机上。把 UDID 私信发给开发者（抖音 ID `79107510411`，或邮件）后，等开发者重新发布已签名包再下载。
+> - 未签名包：[`zeehox-cast-1.0.0-unsigned.hap`](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0-unsigned.hap)。不能直接安装。自行签名需要包名为 `com.arter.zeehox.cast`、且包含本机 UDID 的调试 Profile。这个包名已登记在本开发者的应用下，其他人自己的华为账号通常申请不到同一包名的 Profile。
 
 本仓库是它的静态网站，包括：
 
-- [安装说明](https://zeehox.github.io/zeehox-pages/install.html)：开发者模式教程、加入签名白名单、用 `hdc` 或 WorkBuddy 安装；
+- [安装说明](https://zeehox.github.io/zeehox-pages/install.html)：开发者模式教程、已签名包白名单、未签名包自行签名、用 `hdc` 或 WorkBuddy 安装；
 - [码表主题预览](https://zeehox.github.io/zeehox-pages/)：在浏览器里查看 6 套自绘「虚拟码表」样式。
 
 ZeehoX Cast is a HarmonyOS NEXT app that casts a speedometer or the phone screen to ZEEHO
@@ -33,14 +28,12 @@ dashboards without signing in. This site hosts its install guide and a live prev
 
 ## 安装 Install
 
-包名 `com.arter.zeehox.cast`。应用没有上架应用市场，使用华为调试签名，**只能装在已登记 UDID 的手机上**：
+包名 `com.arter.zeehox.cast`。应用没有上架应用市场。下载页把两个包分开：
 
-1. 手机打开开发者模式和 USB 调试，用 `hdc shell bm get --udid` 查出 UDID；
-2. 私信开发者（抖音 ID `79107510411`，或邮件）加入白名单。UDID 属于设备标识，请不要公开贴出；
-3. 到 [下载页](https://zeehox.github.io/zeehox-release/) 下载最新签名包，`hdc install -r` 安装。
+1. 已签名包 [zeehox-cast-1.0.0.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0.hap)：调试签名，只能装在已登记 UDID 的手机上。先查出 UDID，私信开发者加入白名单，再下载重新发布后的已签名包，用 `hdc install -r` 安装。
+2. 未签名包 [zeehox-cast-1.0.0-unsigned.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0-unsigned.hap)：不能直接安装。用匹配包名并包含本机 UDID 的调试 Profile 自行签名后，再安装签好的包。
 
-只提供已签名的安装包，不提供未签名包。完整图文步骤、常见问题，以及可直接复制给 WorkBuddy 等 AI 助手的提示词，
-见 [install.html](install.html)。
+UDID 属于设备标识，请不要公开贴出。完整图文步骤、自行签名条件、常见问题，以及可直接复制给 WorkBuddy 等 AI 助手的提示词，见 [install.html](install.html)。
 
 ## 码表样式 Styles
 
