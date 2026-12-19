@@ -4,8 +4,8 @@
 
 > **两个安装包分开下载。已签名包要先登记设备；未签名包不能直接安装。**
 >
-> - 已签名包：[`zeehox-cast-1.0.5.hap`](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.5.hap)。调试签名，只能装在已登记 UDID 的手机上。把 UDID 私信发给开发者（抖音 ID `79107510411`，或邮件）后，等开发者重新发布已签名包再下载。
-> - 未签名包：[`zeehox-cast-1.0.5-unsigned.hap`](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.5-unsigned.hap)。不能直接安装。自行签名需要包名为 `com.arter.zeehox.cast`、且包含本机 UDID 的调试 Profile。这个包名已登记在本开发者的应用下，其他人自己的华为账号通常申请不到同一包名的 Profile。没有电脑时可用 hokit 在手机上签名安装未签名包，见安装说明。
+> - 已签名包：[`zeehox-cast-1.0.6.hap`](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.6.hap)。调试签名，只能装在已登记 UDID 的手机上。把 UDID 私信发给开发者（抖音 ID `79107510411`，或邮件）后，等开发者重新发布已签名包再下载。
+> - 未签名包：[`zeehox-cast-1.0.6-unsigned.hap`](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.6-unsigned.hap)。不能直接安装。自行签名需要包名为 `com.arter.zeehox.cast`、且包含本机 UDID 的调试 Profile。这个包名已登记在本开发者的应用下，其他人自己的华为账号通常申请不到同一包名的 Profile。没有电脑时可用 hokit 在手机上签名安装未签名包，见安装说明。
 
 本仓库是它的静态网站，包括：
 
@@ -31,9 +31,9 @@ dashboards without signing in. This site hosts its install guide and a live prev
 
 应用没有上架应用市场。安装说明按方式分成四个标签，见 [install.html](https://zeehox.github.io/zeehox-pages/install.html)：
 
-1. [开发者已签名包](https://zeehox.github.io/zeehox-pages/install.html#signed)：下载 [zeehox-cast-1.0.5.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.5.hap)。先把 UDID 发给开发者，等重新发布后再安装。
-2. [手机上用 hokit](https://zeehox.github.io/zeehox-pages/install.html#hokit)：不用电脑。在手机上下载 [zeehox-cast-1.0.5-unsigned.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.5-unsigned.hap)，打开开发者模式，用 hokit 登录自己的华为账号签名并安装。若 hokit 提示包名被占用并改用别的包名，装上后能否打开尚未验证。
-3. [团队成员自行签名](https://zeehox.github.io/zeehox-pages/install.html#team)：下载 [zeehox-cast-1.0.5-unsigned.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.5-unsigned.hap)。只有能为包名 `com.arter.zeehox.cast` 申请调试 Profile 的团队成员才能签。
+1. [开发者已签名包](https://zeehox.github.io/zeehox-pages/install.html#signed)：下载 [zeehox-cast-1.0.6.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.6.hap)。先把 UDID 发给开发者，等重新发布后再安装。
+2. [手机上用 hokit](https://zeehox.github.io/zeehox-pages/install.html#hokit)：不用电脑。在手机上下载 [zeehox-cast-1.0.6-unsigned.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.6-unsigned.hap)，打开开发者模式，用 hokit 登录自己的华为账号签名并安装。若 hokit 提示包名被占用并改用别的包名，装上后能否打开尚未验证。
+3. [团队成员自行签名](https://zeehox.github.io/zeehox-pages/install.html#team)：下载 [zeehox-cast-1.0.6-unsigned.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.6-unsigned.hap)。只有能为包名 `com.arter.zeehox.cast` 申请调试 Profile 的团队成员才能签。
 4. [自己的包名](https://zeehox.github.io/zeehox-pages/install.html#own)：不能签现在发布的包，需要源码改成自己的包名后重新构建。源码仓库目前未公开。
 
 UDID 属于设备标识，请不要公开贴出。
