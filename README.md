@@ -9,7 +9,7 @@
 
 本仓库是它的静态网站，包括：
 
-- [安装说明](https://zeehox.github.io/zeehox-pages/install.html)：开发者模式教程、已签名包白名单、未签名包自行签名、用 `hdc` 或 WorkBuddy 安装；
+- [安装说明](https://zeehox.github.io/zeehox-pages/install.html)：按标签分开三种安装方式，并附开发者模式、`hdc` 与 WorkBuddy 步骤；
 - [码表主题预览](https://zeehox.github.io/zeehox-pages/)：在浏览器里查看 6 套自绘「虚拟码表」样式。
 
 ZeehoX Cast is a HarmonyOS NEXT app that casts a speedometer or the phone screen to ZEEHO
@@ -28,12 +28,13 @@ dashboards without signing in. This site hosts its install guide and a live prev
 
 ## 安装 Install
 
-包名 `com.arter.zeehox.cast`。应用没有上架应用市场。下载页把两个包分开：
+应用没有上架应用市场。安装说明按方式分成三个标签，见 [install.html](https://zeehox.github.io/zeehox-pages/install.html)：
 
-1. 已签名包 [zeehox-cast-1.0.0.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0.hap)：调试签名，只能装在已登记 UDID 的手机上。先查出 UDID，私信开发者加入白名单，再下载重新发布后的已签名包，用 `hdc install -r` 安装。
-2. 未签名包 [zeehox-cast-1.0.0-unsigned.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0-unsigned.hap)：不能直接安装。用匹配包名并包含本机 UDID 的调试 Profile 自行签名后，再安装签好的包。
+1. [开发者已签名包](https://zeehox.github.io/zeehox-pages/install.html#signed)：下载 [zeehox-cast-1.0.0.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0.hap)。先把 UDID 发给开发者，等重新发布后再安装。
+2. [团队成员自行签名](https://zeehox.github.io/zeehox-pages/install.html#team)：下载 [zeehox-cast-1.0.0-unsigned.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.0-unsigned.hap)。只有能为包名 `com.arter.zeehox.cast` 申请调试 Profile 的团队成员才能签。
+3. [自己的包名](https://zeehox.github.io/zeehox-pages/install.html#own)：不能签现在发布的包，需要源码改成自己的包名后重新构建。源码仓库目前未公开。
 
-UDID 属于设备标识，请不要公开贴出。完整图文步骤、自行签名条件、常见问题，以及可直接复制给 WorkBuddy 等 AI 助手的提示词，见 [install.html](install.html)。
+UDID 属于设备标识，请不要公开贴出。
 
 ## 码表样式 Styles
 
