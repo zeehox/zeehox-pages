@@ -81,7 +81,7 @@
 
   <div class="card warn">
     <strong>本页以「ZeehoX 投屏」为例。</strong>
-    要装「ZeehoX 完整版」（需要极核账号，包名 <code>com.arter.zeehoo</code>），步骤完全相同，只把文件名换成 <code>zeehox-full-0.22.1.hap</code> 或 <code>zeehox-full-0.22.1-unsigned.hap</code>、包名换成 <code>com.arter.zeehoo</code>。两个版本的区别和完整版的风险说明见 <a href="https://zeehox.github.io/zeehox-release/">下载页</a>。
+    要装「ZeehoX 完整版」（需要极核账号，包名 <code>com.arter.zeehoo</code>），步骤完全相同，只把文件名换成 <code>zeehox-full-0.22.2.hap</code> 或 <code>zeehox-full-0.22.2-unsigned.hap</code>、包名换成 <code>com.arter.zeehoo</code>。两个版本的区别和完整版的风险说明见 <a href="https://zeehox.github.io/zeehox-release/">下载页</a>。
   </div>
 
   <section class="pane active" data-method="signed" id="signed">
@@ -91,7 +91,7 @@
       <strong>只能装在已登记 UDID 的手机上。</strong>
       开发者把你的设备加入白名单并重新发布已签名包之前，下载到的已签名包装不上。
     </div>
-    <p>下载文件：<a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.8.hap"><code>zeehox-cast-1.0.8.hap</code></a>。包名仍是 <code>com.arter.zeehox.cast</code>。</p>
+    <p>下载文件：<a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.9.hap"><code>zeehox-cast-1.0.9.hap</code></a>。包名仍是 <code>com.arter.zeehox.cast</code>。</p>
     <h3>1. 打开开发者模式和 USB 调试</h3>
     <ol>
       <li>打开手机「设置」，进入「关于本机」。</li>
@@ -111,7 +111,7 @@ hdc shell bm get --udid</code></pre>
     <p>等开发者通知已重新发布后，再下载新的已签名包。</p>
     <h3>4. 安装</h3>
     <p>手机保持解锁并已连接电脑：</p>
-    <pre><code>hdc install -r zeehox-cast-1.0.8.hap
+    <pre><code>hdc install -r zeehox-cast-1.0.9.hap
 hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
     <p>看到 <code>install bundle successfully</code> 即成功。卸载：<code>hdc uninstall com.arter.zeehox.cast</code>。</p>
     <h3>交给 WorkBuddy</h3>
@@ -122,7 +122,7 @@ hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
 1. 检查电脑上有没有 hdc；没有的话告诉我去哪里下载 Command Line Tools for HarmonyOS，并帮我配置好。
 2. 运行 hdc list targets 确认手机已连接。
 3. 如果我还没有开发者重新发布后的已签名包：运行 hdc shell bm get --udid，只把 UDID 显示给我。
-4. 如果我已经有已签名包（路径：<把 zeehox-cast-1.0.8.hap 的路径填在这里>）：提醒我先解锁手机，然后运行 hdc install -r 安装，成功后运行 hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast。
+4. 如果我已经有已签名包（路径：<把 zeehox-cast-1.0.9.hap 的路径填在这里>）：提醒我先解锁手机，然后运行 hdc install -r 安装，成功后运行 hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast。
 不要安装未签名包。每一步执行前先告诉我要运行的命令。</code></pre>
     </div>
   </section>
@@ -134,7 +134,7 @@ hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
       <strong>只用未签名包。</strong>
       开发者已签名包只能装在已登记 UDID 的手机上，用 hokit 重新签名也装不上，请不要下载它。
     </div>
-    <p>下载文件：<a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.8-unsigned.hap"><code>zeehox-cast-1.0.8-unsigned.hap</code></a>。在手机浏览器里打开这个链接下载，保存到「文件管理」里能找到的位置（一般是「下载」）。</p>
+    <p>下载文件：<a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.9-unsigned.hap"><code>zeehox-cast-1.0.9-unsigned.hap</code></a>。在手机浏览器里打开这个链接下载，保存到「文件管理」里能找到的位置（一般是「下载」）。</p>
     <h3>1. 打开开发者模式</h3>
     <ol>
       <li>打开手机「设置」，进入「关于本机」。</li>
@@ -149,7 +149,7 @@ hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
     <p class="sub">账号密码只在 hokit 或华为的登录页里输入，不要发给任何人。</p>
     <h3>3. 签名并安装</h3>
     <ol>
-      <li>在 hokit 里选择要安装的文件，选中刚下载的 <code>zeehox-cast-1.0.8-unsigned.hap</code>。</li>
+      <li>在 hokit 里选择要安装的文件，选中刚下载的 <code>zeehox-cast-1.0.9-unsigned.hap</code>。</li>
       <li>按 hokit 的提示签名并安装。</li>
       <li>安装完成后，先解锁手机，再到桌面点「ZeehoX 投屏」图标打开。</li>
     </ol>
@@ -173,7 +173,7 @@ hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
       <strong>自己的华为账号通常签不了这个包。</strong>
       未签名包的包名是 <code>com.arter.zeehox.cast</code>。Profile 的包名必须和它一致。其他人自己的账号一般申请不到这个包名的 Profile。
     </div>
-    <p>下载文件：<a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.8-unsigned.hap"><code>zeehox-cast-1.0.8-unsigned.hap</code></a>。这个文件不能直接安装。</p>
+    <p>下载文件：<a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.9-unsigned.hap"><code>zeehox-cast-1.0.9-unsigned.hap</code></a>。这个文件不能直接安装。</p>
     <h3>1. 准备签名材料</h3>
     <ul>
       <li>调试证书链 <code>.cer</code>、私钥库 <code>.p12</code> 和密钥别名；</li>
@@ -190,10 +190,10 @@ export CERT=./my.cer
 export PROFILE=./my.p7b
 export KEYSTORE_PWD='你的密钥库密码'
 export KEY_PWD='你的密钥密码'
-./sign-self.sh zeehox-cast-1.0.8-unsigned.hap zeehox-cast-1.0.8-selfsigned.hap</code></pre>
+./sign-self.sh zeehox-cast-1.0.9-unsigned.hap zeehox-cast-1.0.9-selfsigned.hap</code></pre>
     <p class="sub"><code>.cer</code> 需要是证书链。若工具提示 Profile 证书必须是证书链，改用下载调试证书时得到的完整链文件。</p>
     <h3>3. 安装签好的包</h3>
-    <pre><code>hdc install -r zeehox-cast-1.0.8-selfsigned.hap
+    <pre><code>hdc install -r zeehox-cast-1.0.9-selfsigned.hap
 hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
     <p>以后只给自己的手机加 UDID 时，更新自己的 Profile 并重新签名即可。</p>
     <h3>交给 WorkBuddy</h3>
@@ -202,7 +202,7 @@ hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
       <pre><code id="prompt-team">请阅读这份安装文档：https://zeehox.github.io/zeehox-pages/install.html
 我选择的安装方式是「团队成员自行签名」。
 1. 检查电脑上有没有 hdc 和 hap-sign-tool.jar。
-2. 不要直接安装 zeehox-cast-1.0.8-unsigned.hap。
+2. 不要直接安装 zeehox-cast-1.0.9-unsigned.hap。
 3. 确认我已有包名为 com.arter.zeehox.cast、并且包含本机 UDID 的调试 Profile。没有就说明原因并停下。
 4. 按文档签名。密钥库密码只使用我本机的环境变量，不要让我把密码发给你。
 5. 签名成功后，提醒我先解锁手机，再安装签好的包，并运行 hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast。
