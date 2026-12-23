@@ -110,6 +110,10 @@
       <strong>其他人的账号能否签这两个包名，还没验证过。</strong>
       <code>com.arter.zeehox.cast</code> 和 <code>com.arter.zeehoo</code> 已登记在开发者的账号下。如果助手在生成 Profile 时报包名相关的错误，请改用 4B，或把「运行日志」截图发给开发者。
     </div>
+    <div class="card">
+      <strong>完整版的导航要用你自己的高德鸿蒙 Key。</strong>
+      高德 Key 分两种：鸿蒙 Key 给导航 SDK 用（地图、实时导航、熄屏导航），和「包名 + 签名」绑定，自己签名安装后内置的鸿蒙 Key 用不了。装好后打开「我的 → 系统 → 高德 Key」，复制页面上的 AppID，到高德开放平台控制台为它申请鸿蒙 Key 并填回来。Web 服务 Key 只用于电动车路线和码表底图，不绑定签名，测试期间可直接用内置的。只有 Web 服务 Key 时不能开始导航。投屏版不需要高德 Key。
+    </div>
     <h3>4B. 只查 UDID，安装开发者已签名包</h3>
     <ol>
       <li>点「获取 UDID」，再点「复制」或「分享」。</li>
