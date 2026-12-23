@@ -5,13 +5,13 @@
 > **两个安装包分开下载。已签名包要先登记设备；未签名包不能直接安装。**
 >
 > - 已签名包：[`zeehox-cast-1.0.9.hap`](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.9.hap)。调试签名，只能装在已登记 UDID 的手机上。把 UDID 私信发给开发者（抖音 ID `79107510411`，或邮件）后，等开发者重新发布已签名包再下载。
-> - 未签名包：[`zeehox-cast-1.0.9-unsigned.hap`](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.9-unsigned.hap)。不能直接安装。自行签名需要包名为 `com.arter.zeehox.cast`、且包含本机 UDID 的调试 Profile。这个包名已登记在本开发者的应用下，其他人的账号能否为这个包名生成调试 Profile 尚未验证。推荐用「鸿蒙HDC助手」在另一台 Android 手机上签名安装未签名包；只有一台鸿蒙手机时可用 hokit，见安装说明。
+> - 未签名包：[`zeehox-cast-1.0.9-unsigned.hap`](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.9-unsigned.hap)。不能直接安装。自行签名需要包名为 `com.arter.zeehox.cast`、且包含本机 UDID 的调试 Profile。这个包名已登记在本开发者的应用下，其他人的账号能否为这个包名生成调试 Profile 尚未验证。请用「鸿蒙HDC助手」在另一台 Android 手机上签名安装未签名包，见安装说明。
 
-> 另有需要极核账号的「ZeehoX 完整版」（`com.arter.zeehoo`），安装步骤相同，只换文件名和包名。两个版本的区别与完整版风险说明见 [下载页](https://zeehox.github.io/zeehox-release/)。
+> 另有需要极核账号的「ZeehoX 完整版」（`com.arter.zeehoo`），只在 [HAP Store](https://www.sydxky.cn/detail.php?id=1788) 发布，同样用鸿蒙HDC助手安装（助手里点「下载并安装」）。两个版本的区别与完整版风险说明见 [下载页](https://zeehox.github.io/zeehox-release/)。
 
 本仓库是它的静态网站，包括：
 
-- [安装说明](https://zeehox.github.io/zeehox-pages/install.html)：按标签分开三种安装方式（鸿蒙HDC助手〔推荐〕、Windows 电脑、手机上用 hokit），并附开发者模式、`hdc` 与 WorkBuddy 步骤；
+- [安装说明](https://zeehox.github.io/zeehox-pages/install.html)：用鸿蒙HDC助手安装的完整步骤，含开发者模式与无线调试；
 - [连接方式与排查](https://zeehox.github.io/zeehox-pages/help.html)：五种连接仪表的方式、搜不到仪表的排查步骤，以及怎样导出日志 zip 发给开发者；
 - [码表主题预览](https://zeehox.github.io/zeehox-pages/)：在浏览器里查看 6 套自绘「虚拟码表」样式。
 
@@ -31,11 +31,7 @@ dashboards without signing in. This site hosts its install guide and a live prev
 
 ## 安装 Install
 
-应用没有上架应用市场。安装说明按方式分成三个标签，见 [install.html](https://zeehox.github.io/zeehox-pages/install.html)：
-
-1. [鸿蒙HDC助手（推荐）](https://zeehox.github.io/zeehox-pages/install.html#helper)：不用电脑，需要另一台 Android 手机。下载 [harmony-hdc-helper-1.3.0.apk](https://zeehox.github.io/zeehox-release/harmony-hdc-helper-1.3.0.apk) 装到 Android 手机，通过 WiFi 无线调试连鸿蒙手机，可查 UDID，也可用自己的华为账号自动签名并安装未签名包。其他人的账号能否为本应用包名生成调试 Profile 尚未验证。
-2. [Windows 电脑](https://zeehox.github.io/zeehox-pages/install.html#signed)：用 `hdc` 查 UDID 发给开发者，等重新发布后安装已签名包 [zeehox-cast-1.0.9.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.9.hap)。
-3. [手机上用 hokit](https://zeehox.github.io/zeehox-pages/install.html#hokit)：只有一台鸿蒙手机时可用。在手机上下载 [zeehox-cast-1.0.9-unsigned.hap](https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.9-unsigned.hap)，打开开发者模式，用 hokit 登录自己的华为账号签名并安装。若 hokit 提示包名被占用并改用别的包名，装上后能否打开尚未验证。
+应用没有上架华为应用市场，统一用开发者做的 [鸿蒙HDC助手](https://zeehox.github.io/hdcutils/) 安装，步骤见 [install.html](https://zeehox.github.io/zeehox-pages/install.html)：不用电脑，需要另一台 Android 手机。在 Android 手机上从 [助手下载页](https://zeehox.github.io/hdcutils/) 装好最新版，通过 WiFi 无线调试连上鸿蒙手机，用自己的华为账号自动签名并安装；也可以只查 UDID 发给开发者。其他人的账号能否为本应用包名生成调试 Profile 尚未验证。
 
 UDID 属于设备标识，请不要公开贴出。
 

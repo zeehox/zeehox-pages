@@ -65,32 +65,26 @@
   <p><a href="./">← 码表主题预览</a></p>
   <h1>安装 ZeehoX 投屏</h1>
   <p class="sub">「ZeehoX 投屏」把手机上的虚拟码表或整屏镜像投到 ZEEHO 仪表，不需要登录。</p>
-  <p class="sub">适用于 HarmonyOS NEXT 手机。本应用没有上架应用市场，推荐用「鸿蒙HDC助手」（另一台 Android 手机通过 WiFi 签名安装，不用电脑）；也可以用 Windows 电脑通过 <code>hdc</code> 安装，或在手机上用 hokit 签名后安装。</p>
+  <p class="sub">适用于 HarmonyOS NEXT 手机。本应用没有上架华为应用市场，统一用开发者做的「鸿蒙HDC助手」安装：另一台 Android 手机通过 WiFi 无线调试连上鸿蒙手机，用你自己的华为账号签名并安装，不用电脑。</p>
 
   <div class="card">
-    先选一种安装方式。几种方式不要混用，每一种只按当前标签里的步骤做。<strong>推荐「鸿蒙HDC助手」</strong>；手边没有第二台 Android 手机时选「手机上用 hokit」。
+    下载助手：<a href="https://zeehox.github.io/hdcutils/">鸿蒙HDC助手 · 下载与使用</a>（页面上是最新版）。
     <div class="who">下载页：<a href="https://zeehox.github.io/zeehox-release/">ZeehoX 投屏 · 下载</a> · 装好后怎么连仪表：<a href="./help.html">连接方式与排查</a></div>
-  </div>
-
-  <div class="tabs" id="method-tabs" role="tablist">
-    <button type="button" data-method="helper" class="active">鸿蒙HDC助手（推荐）</button>
-    <button type="button" data-method="signed">Windows 电脑</button>
-    <button type="button" data-method="hokit">手机上用 hokit</button>
   </div>
 
   <div class="card warn">
     <strong>本页以「ZeehoX 投屏」为例。</strong>
-    要装「ZeehoX 完整版」（需要极核账号，包名 <code>com.arter.zeehoo</code>），步骤完全相同，只把文件名换成 <code>zeehox-full-0.27.6.hap</code> 或 <code>zeehox-full-0.27.6-unsigned.hap</code>、包名换成 <code>com.arter.zeehoo</code>。两个版本的区别和完整版的风险说明见 <a href="https://zeehox.github.io/zeehox-release/">下载页</a>。
+    要装「ZeehoX 完整版」（需要极核账号，包名 <code>com.arter.zeehoo</code>），步骤完全相同：完整版只在 <a href="https://www.sydxky.cn/detail.php?id=1788">HAP Store</a> 发布，在助手里点「下载并安装」即可。两个版本的区别和完整版的风险说明见 <a href="https://zeehox.github.io/zeehox-release/">下载页</a>。
   </div>
 
   <section class="pane active" data-method="helper" id="helper">
-    <h2>鸿蒙HDC助手（推荐）</h2>
+    <h2>用鸿蒙HDC助手安装</h2>
     <p class="who">不用电脑。开发者做的 Android 小工具，用另一台 Android 手机通过 WiFi 连上你的鸿蒙手机：可以查 UDID，也可以用你自己的华为账号自动申请证书、签名并安装。完整版还能在助手里一键下载最新版。</p>
     <div class="card warn">
       <strong>需要两台手机。</strong>
       鸿蒙 NEXT 不能装 APK，助手要装在另一台 Android 手机上（旧的也行，或还能装 APK 的华为、荣耀手机）。下面把装助手的叫「Android 手机」，要装 ZeehoX 的叫「鸿蒙手机」。
     </div>
-    <p>下载助手：<a href="https://zeehox.github.io/zeehox-release/harmony-hdc-helper-1.3.0.apk"><code>harmony-hdc-helper-1.3.0.apk</code></a>（v1.3.0，约 8.8 MB）。SHA-256：<code>73dfad1ee59319248ce138f41b3cb7b7b736d2e14538e33ce9f1fa85e0c01c06</code>。用 Android 手机的浏览器下载并安装，系统提示「未知来源」时允许安装。</p>
+    <p>下载助手：用 Android 手机的浏览器打开 <a href="https://zeehox.github.io/hdcutils/">鸿蒙HDC助手 · 下载与使用</a>，下载最新版 APK 并安装，系统提示「未知来源」时允许安装。助手启动时会自己检查新版本。</p>
     <h3>1. 两台手机连同一个网络</h3>
     <p>连同一个 WiFi；没有 WiFi 时，让其中一台开热点，另一台连上。</p>
     <h3>2. 鸿蒙手机：打开开发者模式和无线调试</h3>
@@ -107,7 +101,7 @@
     <h3>4A. 自己签名并安装（推荐）</h3>
     <ol>
       <li>在助手里点「登录」，用你自己的华为账号登录。还不是华为开发者时，点「注册华为开发者（免费）」按提示完成实名注册，再回来登录。</li>
-      <li><strong>完整版</strong>：首页「安装包」卡片会自动检查最新版本，点「下载并安装」。会打开资源站，登录后点网页上的「下载」（有选项时选「原生下载」）。资源站打不开或下载失败时，点「备用链路下载并安装（GitHub，免登录）」。</li>
+      <li><strong>完整版</strong>：首页「安装包」卡片会自动检查最新版本，点「下载并安装」。会打开 HAP Store，登录后点网页上的「下载」（有选项时选「原生下载」）。</li>
       <li><strong>投屏版</strong>：先在 Android 手机上下载 <a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.9-unsigned.hap"><code>zeehox-cast-1.0.9-unsigned.hap</code></a>，再点「手动选择安装包」，选中它。</li>
       <li>助手会用你的账号自动申请调试证书和 Profile，登记鸿蒙手机，签名后通过无线调试装上。进度和报错在「运行日志」里。</li>
       <li>装好后先解锁鸿蒙手机，再点桌面上的「ZeehoX」图标打开。</li>
@@ -132,101 +126,17 @@
     <p class="sub">账号凭据只保存在 Android 手机本机。获取 UDID 和安装只在局域网内与鸿蒙手机通信；签名时用你登录的华为账号访问华为开发者服务。</p>
   </section>
 
-  <section class="pane" data-method="signed" id="signed">
-    <h2>Windows 电脑</h2>
-    <p class="who">有 Windows 电脑和数据线时可用。你不用自己准备证书，由开发者签名：先把 UDID 发给开发者，再装开发者已签名包。</p>
-    <div class="card warn">
-      <strong>只能装在已登记 UDID 的手机上。</strong>
-      开发者把你的设备加入白名单并重新发布已签名包之前，下载到的已签名包装不上。
-    </div>
-    <p>下载文件：<a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.9.hap"><code>zeehox-cast-1.0.9.hap</code></a>。包名仍是 <code>com.arter.zeehox.cast</code>。</p>
-    <h3>1. 打开开发者模式和 USB 调试</h3>
-    <ol>
-      <li>打开手机「设置」，进入「关于本机」。</li>
-      <li>连续点击「软件版本」约 7 次，输入锁屏密码，直到进入开发者模式。</li>
-      <li>回到「设置」→「系统」→「开发者选项」，打开「USB 调试」。</li>
-      <li>用数据线连接电脑，连接方式选「传输文件」，弹窗点「允许」。</li>
-    </ol>
-    <h3>2. 准备 hdc，查出 UDID</h3>
-    <p>到华为开发者官网下载 Windows 版 Command Line Tools for HarmonyOS，或安装 DevEco Studio。解压后 <code>hdc.exe</code> 在 <code>command-line-tools\sdk\default\openharmony\toolchains\</code>。把这个目录加入系统 <code>PATH</code>，或在该目录里打开 PowerShell，用 <code>hdc -v</code> 验证。</p>
-    <pre><code>hdc list targets
-hdc shell bm get --udid</code></pre>
-    <h3>3. 把 UDID 发给开发者</h3>
-    <div class="card">
-      抖音 ID <code>79107510411</code>（私信），或邮件 arterforyou1206@gmail.com。<br />
-      发送 UDID、手机型号，并注明「ZeehoX 投屏」。UDID 属于设备标识，请私信发送，不要公开贴出。
-    </div>
-    <p>等开发者通知已重新发布后，再下载新的已签名包。</p>
-    <h3>4. 安装</h3>
-    <p>手机保持解锁并已连接电脑：</p>
-    <pre><code>hdc install -r zeehox-cast-1.0.9.hap
-hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
-    <p>看到 <code>install bundle successfully</code> 即成功。卸载：<code>hdc uninstall com.arter.zeehox.cast</code>。</p>
-    <h3>交给 WorkBuddy</h3>
-    <div class="copy">
-      <button type="button" data-copy="prompt-signed">复制</button>
-      <pre><code id="prompt-signed">请阅读这份安装文档：https://zeehox.github.io/zeehox-pages/install.html
-我选择的安装方式是「Windows 电脑」（开发者已签名包）。
-1. 检查这台 Windows 电脑上有没有 hdc；没有的话告诉我去哪里下载 Windows 版 Command Line Tools for HarmonyOS，并帮我配置好 PATH。
-2. 运行 hdc list targets 确认手机已连接。
-3. 如果我还没有开发者重新发布后的已签名包：运行 hdc shell bm get --udid，只把 UDID 显示给我。
-4. 如果我已经有已签名包（路径：<把 zeehox-cast-1.0.9.hap 的路径填在这里>）：提醒我先解锁手机，然后运行 hdc install -r 安装，成功后运行 hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast。
-不要安装未签名包。每一步执行前先告诉我要运行的命令。</code></pre>
-    </div>
-  </section>
-
-  <section class="pane" data-method="hokit" id="hokit">
-    <h2>手机上用 hokit</h2>
-    <p class="who">只有一台鸿蒙手机、也没有电脑时可用。全程在这台手机上完成：hokit 用你自己的华为账号给未签名包签名，再直接安装。不用把 UDID 发给开发者。</p>
-    <div class="card warn">
-      <strong>只用未签名包。</strong>
-      开发者已签名包只能装在已登记 UDID 的手机上，用 hokit 重新签名也装不上，请不要下载它。
-    </div>
-    <p>下载文件：<a href="https://zeehox.github.io/zeehox-release/zeehox-cast-1.0.9-unsigned.hap"><code>zeehox-cast-1.0.9-unsigned.hap</code></a>。在手机浏览器里打开这个链接下载，保存到「文件管理」里能找到的位置（一般是「下载」）。</p>
-    <h3>1. 打开开发者模式</h3>
-    <ol>
-      <li>打开手机「设置」，进入「关于本机」。</li>
-      <li>连续点击「软件版本」约 7 次，输入锁屏密码，直到进入开发者模式。</li>
-    </ol>
-    <p class="sub">自签名的调试包只能在开发者模式下安装和运行。只用手机安装时不需要打开「USB 调试」，除非 hokit 提示需要。</p>
-    <h3>2. 准备 hokit</h3>
-    <ol>
-      <li>在手机上安装 hokit。</li>
-      <li>打开 hokit，用你自己的华为账号登录。hokit 会用这个账号申请调试证书和 Profile，并自动登记本机。</li>
-    </ol>
-    <p class="sub">账号密码只在 hokit 或华为的登录页里输入，不要发给任何人。</p>
-    <h3>3. 签名并安装</h3>
-    <ol>
-      <li>在 hokit 里选择要安装的文件，选中刚下载的 <code>zeehox-cast-1.0.9-unsigned.hap</code>。</li>
-      <li>按 hokit 的提示签名并安装。</li>
-      <li>安装完成后，先解锁手机，再到桌面点「ZeehoX 投屏」图标打开。</li>
-    </ol>
-    <h3>4. 如果提示包名已被占用</h3>
-    <p>包名 <code>com.arter.zeehox.cast</code> 已经登记在开发者的账号下，你的账号有可能用不了它。这时 hokit 可能会让你换一个包名再签。</p>
-    <div class="card">
-      <strong>换包名后能不能正常打开还没验证过。</strong>
-      编译后的代码里也写着原来的包名，只改包名有可能装上却打不开。打不开时，请改用「开发者已签名包」，或者把 hokit 的报错截图发给开发者。
-    </div>
-    <h3>以后更新与过期</h3>
-    <ul>
-      <li>新版本发布后，下载新的未签名包，再用 hokit 签名并覆盖安装。包名要和上次一致，否则会装成第二个应用。</li>
-      <li>调试证书有有效期。过期后应用打不开，用 hokit 重新签名、再覆盖安装即可。</li>
-    </ul>
-  </section>
-
   <h2 id="faq">常见问题</h2>
   <table>
     <tr><th>现象</th><th>处理</th></tr>
     <tr><td>鸿蒙HDC助手连不上鸿蒙手机</td>
       <td>确认两台手机在同一个 WiFi（或热点）下，鸿蒙手机「无线调试」开着，IP 和端口按当前页面重新填；授权框要在鸿蒙手机上点「允许」。仍不行就关掉再打开「无线调试」，用新的端口重试。</td></tr>
-    <tr><td><code>hdc list targets</code> 显示 <code>[Empty]</code></td>
-      <td>确认 USB 调试已打开、连接方式选「传输文件」、手机上点了「允许」；换一根能传数据的线或换个 USB 口；在开发者选项里「撤销 USB 调试授权」后重新插线授权。</td></tr>
     <tr><td>安装时报签名、证书或设备校验失败</td>
-      <td>先看当前标签。已签名包：这台手机还不在白名单，或下载的是重新发布前的旧包。未签名包：系统会拒绝，需要先签名。鸿蒙HDC助手 / hokit：确认选的是未签名包、鸿蒙手机已进入开发者模式、登录的是你自己的华为账号；之前用别的签名装过时先卸载。</td></tr>
+      <td>确认鸿蒙手机已进入开发者模式、助手登录的是你自己的华为账号、助手是最新版；之前用别的签名装过时先在鸿蒙手机上卸载再装。仍失败时把助手「运行日志」截图发给开发者。</td></tr>
     <tr><td>安装成功但无法启动，提示屏幕已锁定（<code>10106102</code>）</td>
       <td>开发者模式下系统不会自动解锁。手动解锁手机后再运行启动命令，或直接点桌面图标。</td></tr>
     <tr><td>过一段时间应用打不开了</td>
-      <td>调试签名有有效期。已签名包重新下载开发者发布的新包；鸿蒙HDC助手或 hokit 安装的包，用原来的工具重新签名后覆盖安装。</td></tr>
+      <td>调试签名有有效期。用鸿蒙HDC助手重新签名后覆盖安装。</td></tr>
     <tr><td>仪表上搜不到或连不上</td>
       <td>先在仪表上打开投屏页，优先用「扫仪表二维码」。搜不到时按 <a href="./help.html#not-found">连接方式与排查</a> 逐项检查，并在应用「连接日志」里点「导出日志」，把 zip 发给开发者。应用无法判断车型是否支持投屏，不支持的车型会在连接时失败。</td></tr>
     <tr><td>灭屏后整屏镜像没画面</td>
@@ -242,7 +152,7 @@ hdc shell aa start -a EntryAbility -b com.arter.zeehox.cast</code></pre>
 const methodButtons = document.querySelectorAll('#method-tabs button');
 const methodPanes = document.querySelectorAll('.pane');
 function showMethod(name) {
-  const known = ['helper', 'signed', 'hokit'];
+  const known = ['helper'];
   const method = known.includes(name) ? name : 'helper';
   methodButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.method === method));
   methodPanes.forEach((pane) => pane.classList.toggle('active', pane.dataset.method === method));
